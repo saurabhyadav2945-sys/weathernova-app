@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf6ff"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css"><title>WeatherNova | Your Daily Weather Companion</title></head>
+<body>
+<header class="header"><a class="brand" href="#"><span class="brand-icon">🌤️</span><span><b>WEATHERNOVA</b><small>YOUR DAILY WEATHER COMPANION</small></span></a>
+<div class="header-actions"><button id="unitBtn" class="unit active">°C</button><button id="gpsBtn" class="location-btn">📍 My Location</button></div></header>
+<main class="container">
+<section class="search-card"><div class="search-title"><span>📍</span><div><b>Find your weather</b><small>Search your village, town or city in India</small></div></div>
+<div class="search-row"><input id="placeInput" placeholder="Search Village / Town / City or PIN code..." autocomplete="off"><button id="searchBtn">Search Weather <span>→</span></button></div><div id="suggestions" class="suggestions"></div><p id="status" class="status">Search your village or use your current location.</p></section>
+<section class="location-hint"><div class="pin">📡</div><div><b>CURRENT LOCATION</b><p>Tap “My Location” to detect your village or town.</p><small>Allow location access in your browser when asked.</small></div></section>
+<section id="weather" hidden>
+<div class="section-heading"><div><span class="eyebrow">LIVE CONDITIONS</span><h2>Current Weather</h2></div><span class="today-chip" id="todayDate">Today</span></div>
+<section class="current-card"><div class="current-info"><p class="place" id="placeName">📍 Your location</p><p class="today-label">Today's weather</p><div class="temperature"><span id="temperature">--</span><sup>°</sup></div><h3 id="condition">Loading weather...</h3><p class="feels">Feels like <span id="feels">--</span>°</p><div class="high-low"><span>↑ High <b id="high">--</b>°</span><span>↓ Low <b id="low">--</b>°</span></div></div><div class="weather-art" id="weatherIcon">🌤️</div></section>
+<section class="section"><div class="section-heading"><div><span class="eyebrow">AT A GLANCE</span><h2>Today's Highlights</h2></div></div>
+<div class="highlights">
+<article class="highlight"><span>💧</span><small>Humidity</small><b id="humidity">--%</b><em>Moisture in the air</em></article>
+<article class="highlight"><span>💨</span><small>Wind Speed</small><b id="wind">--</b><em>Kilometres per hour</em></article>
+<article class="highlight"><span>☀️</span><small>UV Index</small><b id="uv">--</b><em>Sun intensity</em></article>
+<article class="highlight"><span>🌧️</span><small>Rain Chance</small><b id="rain">--%</b><em>Forecast precipitation</em></article>
+<article class="highlight"><span>🌡️</span><small>Pressure</small><b id="pressure">--</b><em>Atmospheric pressure (hPa)</em></article>
+<article class="highlight"><span>👁️</span><small>Visibility</small><b id="visibility">--</b><em>Kilometres</em></article></div></section>
+<section class="section forecast-section"><div class="section-heading"><div><span class="eyebrow">PLAN YOUR DAY</span><h2>Hourly Forecast</h2></div></div><div id="hourly" class="hourly"></div></section>
+<section class="section forecast-section"><div class="section-heading"><div><span class="eyebrow">THE WEEK AHEAD</span><h2>7-Day Forecast</h2></div></div><div id="daily" class="daily"></div></section>
+<section class="section sun-advice"><div class="sun-card"><span>🌅</span><small>SUNRISE</small><b id="sunrise">--:--</b></div><div class="sun-card"><span>🌇</span><small>SUNSET</small><b id="sunset">--:--</b></div><div class="advice-card"><span>💡</span><div><b>Weather Advice</b><p id="advice">Your weather advice will appear here.</p></div></div></section>
+<p class="disclaimer">Weather forecasts are model estimates for the selected coordinates and may differ from observations at a local weather station.</p>
+</section>
+<section class="welcome"><span>🌤️</span><div><b>Weather, wherever you are.</b><p>Get your local forecast for villages, towns and cities across India.</p></div></section>
+</main><footer>WEATHERNOVA <span>Made for everyday weather decisions</span></footer>
+<script src="app.js"></script></body></html>
