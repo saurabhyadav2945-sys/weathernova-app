@@ -10,9 +10,12 @@ if ! grep -q ACCESS_FINE_LOCATION "$MANIFEST"; then
 fi
 
 # App icon
-# Remove default adaptive icon so our full-image icon is used
 rm -rf android/app/src/main/res/mipmap-anydpi-v26
 cp -r icons/* android/app/src/main/res/
+
+# Status/navigation bar colors to match the app
+STYLES=android/app/src/main/res/values/styles.xml
+sed -i 's#<item name="windowNoTitle">true</item>#<item name="windowNoTitle">true</item>\n        <item name="android:statusBarColor">\#EAF6FF</item>\n        <item name="android:navigationBarColor">\#EAF6FF</item>\n        <item name="android:windowLightStatusBar">true</item>\n        <item name="android:windowLightNavigationBar">true</item>#' "$STYLES"
 
 npx cap sync android
 chmod +x android/gradlew
